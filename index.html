@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f6f2">
+<title>Finnish Personal Identity Code | Learning tool</title>
+<style>
+:root{--ink:#172b2a;--muted:#61716d;--paper:#f5f6f2;--card:#fff;--line:#dce4df;--green:#146b58;--mint:#e2f2ec;--red:#a33131;--amber:#8a5c12;--shadow:0 18px 55px #1c443b12}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 88% 0%,#e6f2eb 0,transparent 35%),var(--paper);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}.wrap{max-width:1080px;margin:auto;padding:38px 24px 68px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:46px}.brand{font-weight:750;letter-spacing:-.03em}.tag{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--green);background:var(--mint);padding:7px 11px;border-radius:999px}
+.hero{max-width:700px;margin-bottom:30px}.eyebrow{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--green)}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.055em;line-height:1.02;margin:12px 0 18px}.hero p{font-size:18px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}h2{font-size:22px;letter-spacing:-.03em;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 22px;font-size:14px}.field{margin:17px 0}.field label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}input,select{width:100%;border:1px solid #cbd8d1;border-radius:10px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff;outline:none}input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #146b581c}.hint{font-size:12px;color:var(--muted);margin:6px 0 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;background:var(--green);color:white;font:700 15px inherit;padding:13px 17px;border-radius:10px;cursor:pointer;width:100%;margin-top:4px}.btn:hover{background:#0d5948}.result{margin-top:15px;border-radius:12px;padding:14px 15px;background:#f1f4f1;min-height:52px;display:none}.result.show{display:block}.result.good{background:var(--mint);color:#104b3e}.result.bad{background:#fff0ed;color:var(--red)}.result strong{display:block;margin-bottom:2px}.id-output{font-size:24px;font-weight:800;letter-spacing:.05em}.divider{border:0;border-top:1px solid var(--line);margin:25px 0}.instructions{margin-top:18px}.steps{padding-left:20px;color:var(--muted);margin:12px 0 0}.steps li{padding:4px 0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.chip{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;cursor:pointer;font:13px ui-monospace,monospace;color:var(--ink)}.chip:hover{border-color:var(--green);color:var(--green)}.note{border-left:3px solid #d2aa55;background:#fff9e9;padding:12px 14px;color:#63502a;font-size:13px;border-radius:0 10px 10px 0;margin-top:18px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--muted);font-size:13px}footer a{color:var(--green)}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){.wrap{padding:22px 16px 50px}.top{margin-bottom:35px}.grid{grid-template-columns:1fr}.card{padding:21px}.hero p{font-size:16px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">ID / FINLAND</div><span class="tag">JavaScript assignment</span></header>
+<section class="hero"><div class="eyebrow">Input validation · Check character</div><h1>Finnish personal identity code</h1><p>Check a code or build a learning example. Enter a birth date, choose the century marker and serial number, and see how the DVV check character is calculated.</p></section>
+<div class="grid">
+<section class="card" aria-labelledby="validateTitle"><h2 id="validateTitle">1. Validate an identity code</h2><p class="sub">Checks the date, century, individual number and control character.</p>
+<form id="validateForm" novalidate><div class="field"><label for="code">Personal identity code</label><input id="code" name="code" autocomplete="off" placeholder="DDMMYY-123A" aria-describedby="codeHint" maxlength="12" required><p class="hint" id="codeHint">Format: DDMMYY followed by +, −, or A, three digits and a check character.</p></div><button class="btn" type="submit">Check code</button></form>
+<div class="result" id="validateResult" role="status" aria-live="polite"></div>
+<div class="instructions"><strong>Try the assignment examples</strong><div class="chips"><button class="chip" type="button" data-code="131052-308T">131052-308T</button><button class="chip" type="button" data-code="331052-308T">331052-308T</button><button class="chip" type="button" data-code="310252-308T">310252-308T</button><button class="chip" type="button" data-code="131052-308X">Wrong check character</button></div></div>
+</section>
+<section class="card" aria-labelledby="generateTitle"><h2 id="generateTitle">2. Generate a check character</h2><p class="sub">Give the birth date and first part of the code. The app selects a serial matching the chosen sex parity.</p>
+<form id="generateForm" novalidate>
+<div class="field"><label for="birthDate">Date of birth</label><input id="birthDate" placeholder="DD/MM/YYYY" inputmode="numeric" autocomplete="off" required aria-describedby="dateHint"><p class="hint" id="dateHint">Enter as DD/MM/YYYY, for example 13/10/1952.</p></div>
+<div class="row"><div class="field"><label for="sex">Sex parity</label><select id="sex"><option value="F">Female (even)</option><option value="M">Male (odd)</option></select></div><div class="field"><label for="century">Century marker</label><select id="century"><option value="auto">Choose from year</option><option value="+">+ · 1800s</option><option value="-">− · 1900s</option><option value="A">A · 2000s</option></select></div></div>
+<div class="field"><label for="serial">Individual number (002–899)</label><input id="serial" type="number" min="2" max="899" step="1" value="308" required><p class="hint">Parity is adjusted to match the selected sex; only numbers 002–899 are used.</p></div>
+<button class="btn" type="submit">Generate example code</button></form>
+<div class="result" id="generateResult" role="status" aria-live="polite"></div>
+</section></div>
+<section class="card" style="margin-top:18px"><h2>How to use this submission</h2><ol class="steps"><li>Open this file in a browser; no installation or internet connection is needed.</li><li>To validate, enter the complete code or select an example chip, then choose <em>Check code</em>.</li><li>To generate, enter the birth date as <strong>DD/MM/YYYY</strong>, choose female/even or male/odd, choose a century marker (or let the date choose), and enter an individual number from <strong>002 to 899</strong>.</li><li>Choose <em>Generate example code</em>. The date is validated first, then the number is adjusted to the selected parity and the control character is calculated.</li></ol><div class="note">This is an educational code-format checker, not an official identity verification service. Generated combinations are examples and are not checked against DVV’s register.</div></section>
+<footer>Rule source: <a href="https://dvv.fi/en/personal-identity-code" target="_blank" rel="noreferrer">Digital and Population Data Services Agency (DVV)</a>. The page runs locally in your browser.</footer>
+</main>
+<script>
+"use strict";
+const CHECK_TABLE="0123456789ABCDEFHJKLMNPRSTUVWXY";
+const MARKERS={"+":1800,"-":1900,"Y":1900,"A":2000};
+
+function parseDDMMYYYY(value){
+  const match=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value.trim());
+  if(!match)return{ok:false,error:"Use exactly DD/MM/YYYY (for example 13/10/1952)."};
+  const day=Number(match[1]),month=Number(match[2]),year=Number(match[3]);
+  if(year<1800||year>2099)return{ok:false,error:"Year must be between 1800 and 2099."};
+  const date=new Date(Date.UTC(year,month-1,day));
+  if(date.getUTCFullYear()!==year||date.getUTCMonth()!==month-1||date.getUTCDate()!==day)return{ok:false,error:"That day and month do not form a real calendar date."};
+  return{ok:true,date,day,month,year};
+}
+function parseDatePart(day,month,yy,marker){
+  if(!/^\d{6}$/.test(day+month+yy))return{ok:false,error:"The date section must contain six digits (DDMMYY)."};
+  const d=Number(day),m=Number(month),shortYear=Number(yy);
+  if(!(marker in MARKERS))return{ok:false,error:"Unknown century marker. Use +, -/Y, or A."};
+  const year=MARKERS[marker]+shortYear;
+  const date=new Date(Date.UTC(year,m-1,d));
+  if(date.getUTCFullYear()!==year||date.getUTCMonth()!==m-1||date.getUTCDate()!==d)return{ok:false,error:"Invalid birth date: check the day, month and leap year."};
+  if(date>new Date())return{ok:false,error:"Birth date cannot be in the future."};
+  return{ok:true,date,day:d,month:m,year};
+}
+function checkCharacter(datePart,serial){
+  if(!/^\d{6}$/.test(datePart)||!/^\d{3}$/.test(serial))throw new Error("Expected six date digits and three serial digits.");
+  return CHECK_TABLE[Number(datePart+serial)%31];
+}
+function validatePersonalIdentityCode(input){
+  const code=input.trim().toUpperCase();
+  const match=/^(\d{2})(\d{2})(\d{2})([+\-YA])(\d{3})([0-9A-Y])$/.exec(code);
+  if(!match)return{valid:false,error:"Format must be DDMMYY[+/-/Y/A]NNNC (for example 131052-308T)."};
+  const [,dd,mm,yy,marker,serial,control]=match;
+  const parsed=parseDatePart(dd,mm,yy,marker);
+  if(!parsed.ok)return{valid:false,error:parsed.error};
+  const n=Number(serial);
+  if(n<2||n>899)return{valid:false,error:"The individual number must be from 002 to 899."};
+  const sex=n%2===0?"Female (even individual number)":"Male (odd individual number)";
+  const expected=checkCharacter(dd+mm+yy,serial);
+  if(control!==expected)return{valid:false,error:"Incorrect check character. Expected "+expected+".",sex,date:parsed.date,expected};
+  return{valid:true,date:parsed.date,sex,age:calculateAge(parsed.date)};
+}
+function calculateAge(birth,today=new Date()){
+  let age=today.getFullYear()-birth.getUTCFullYear();
+  const month=today.getMonth()-birth.getUTCMonth();
+  if(month<0||(month===0&&today.getDate()<birth.getUTCDate()))age--;
+  return age;
+}
+function show(el,good,title,message){
+  el.className="result show "+(good?"good":"bad");
+  el.innerHTML="<strong>"+escapeHtml(title)+"</strong>"+escapeHtml(message);
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+document.getElementById("validateForm").addEventListener("submit",event=>{
+ event.preventDefault();const el=document.getElementById("validateResult");const result=validatePersonalIdentityCode(document.getElementById("code").value);
+ if(!result.valid){const detail=result.sex?" "+result.sex+".":"";show(el,false,"Invalid code",result.error+detail);return;}
+ show(el,true,"Valid code",result.sex+" · Age "+result.age+" · Date of birth "+new Intl.DateTimeFormat("en-GB",{dateStyle:"long",timeZone:"UTC"}).format(result.date)+".");
+});
+document.querySelectorAll("[data-code]").forEach(button=>button.addEventListener("click",()=>{document.getElementById("code").value=button.dataset.code;document.getElementById("validateForm").requestSubmit();}));
+document.getElementById("generateForm").addEventListener("submit",event=>{
+ event.preventDefault();const out=document.getElementById("generateResult"),birth=parseDDMMYYYY(document.getElementById("birthDate").value);
+ if(!birth.ok){show(out,false,"Check the date",birth.error);return;}
+ const serialField=document.getElementById("serial"),original=Number(serialField.value);
+ if(!Number.isInteger(original)||original<2||original>899){show(out,false,"Check the individual number","Enter a whole number from 002 to 899.");return;}
+ const sex=document.getElementById("sex").value,parity=sex==="M"?1:0;
+ let serial=original;
+ if(serial%2!==parity){serial=serial<899?serial+1:serial-1;}
+ serialField.value=String(serial);
+ const markerChoice=document.getElementById("century").value;
+ const marker=markerChoice==="auto"?(birth.year<1900?"+":birth.year<2000?"-":"A"):markerChoice;
+ if(MARKERS[marker]+(birth.year%100)!==birth.year){show(out,false,"Century does not match","The selected marker does not represent "+birth.year+". Choose the matching century marker.");return;}
+ const datePart=String(birth.day).padStart(2,"0")+String(birth.month).padStart(2,"0")+String(birth.year%100).padStart(2,"0");
+ const serialText=String(serial).padStart(3,"0"),control=checkCharacter(datePart,serialText);
+ const code=datePart+marker+serialText+control;
+ show(out,true,"Generated example code",code+" · Check character: "+control+" · "+(sex==="F"?"Female / even":"Male / odd")+" · Marker "+marker+".");
+});
+</script></body></html>
+
